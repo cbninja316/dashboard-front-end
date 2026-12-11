@@ -30,15 +30,29 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const googleButtonRef = useRef<HTMLDivElement>(null);
 
-  const handleAuthResponse = (res: Awaited<ReturnType<typeof authApi.googleLogin>>) => {
-    Cookies.set("accessToken", res.accessToken, { expires: 1, sameSite: "strict" });
-    Cookies.set("refreshToken", res.refreshToken, { expires: 30, sameSite: "strict" });
+  const handleAuthResponse = (
+    res: Awaited<ReturnType<typeof authApi.googleLogin>>,
+  ) => {
+    Cookies.set("accessToken", res.accessToken, {
+      expires: 1,
+      sameSite: "strict",
+    });
+    Cookies.set("refreshToken", res.refreshToken, {
+      expires: 30,
+      sameSite: "strict",
+    });
     // Store avatarUrl in localStorage (no size limit) — keep cookie small
     const { avatarUrl, ...slim } = res.user as UserDto;
     if (avatarUrl) localStorage.setItem("userAvatarUrl", avatarUrl);
-    Cookies.set("user", JSON.stringify(slim), { expires: 1, sameSite: "strict" });
+    Cookies.set("user", JSON.stringify(slim), {
+      expires: 1,
+      sameSite: "strict",
+    });
     const firstTenant = (res.user as UserDto).tenants?.[0];
-    if (firstTenant) Cookies.set("activeTenantId", firstTenant.tenantId, { sameSite: "strict" });
+    if (firstTenant)
+      Cookies.set("activeTenantId", firstTenant.tenantId, {
+        sameSite: "strict",
+      });
     window.location.href = "/schedule";
   };
 
@@ -98,16 +112,19 @@ export default function LoginPage() {
 
       <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
         <div className="w-full max-w-md">
-
           {/* Logo */}
           <div className="text-center mb-8">
             <div className="inline-block">
-              <div className="font-serif font-bold text-3xl text-gray-900">Demaray</div>
+              <div className="font-serif font-bold text-3xl text-gray-900">
+                Demaray
+              </div>
               <div className="text-xs tracking-[0.25em] uppercase text-gray-500 border-t border-b border-gray-400 py-0.5 mt-0.5">
                 Sites
               </div>
             </div>
-            <p className="mt-4 text-gray-500 text-sm">Sign in to your dashboard</p>
+            <p className="mt-4 text-gray-500 text-sm">
+              Sign in to your dashboard
+            </p>
           </div>
 
           <div className="card p-8 space-y-5">
@@ -144,7 +161,11 @@ export default function LoginPage() {
                 </p>
               )}
 
-              <button type="submit" disabled={loading} className="btn-primary w-full text-center">
+              <button
+                type="submit"
+                disabled={loading}
+                className="btn-primary w-full text-center"
+              >
                 {loading ? "Signing in…" : "Sign in"}
               </button>
             </form>
